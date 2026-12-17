@@ -50,12 +50,40 @@ vector<int> readValues(int n) {
     return arr;
 }
 
+//div and conquer
+void minMax(vector<int>& arr, int left, int right, int& mn, int& mx) {
+    if(left == right) {
+        mn = mx = arr[right];
+        return;
+    }
+    if(left + 1 == right) {
+        comparisons++;
+        
+        if(arr[left] < arr[right]) {
+            mn = arr[left];
+            mx = arr[right];
+        }
+        else {
+            mn = arr[right];
+            mx = arr[left];
+        }
+        return;
+    }
+    int mid = (left+right) / 2;
 
-void minMax(vector<int>& arr, int left, int right, int& mn, int& mx);
+    int min1, min2, max1, max2;
 
+    minMax(arr, left, mid, min1, max1);
+    
+    minMax(arr, mid + 1, right, min2, max2);
 
+    comparisons += 2;
 
+    mn = (min1 < min2) ? min1 : min2;
+    mn = (max1 > max2) ? max1 : max2;
+}
 
+//brute force
 void bruteMinMax(vector<int>& arr, int& mn, int& mx) {
     mn = arr[0];
     mx = arr[0];
