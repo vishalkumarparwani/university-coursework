@@ -51,7 +51,7 @@ vector<int> readValues(int n) {
 }
 
 //div and conquer
-void minMax(vector<int>& arr, int left, int right, int& mn, int& mx) {
+void minMax(const vector<int>& arr, int left, int right, int& mn, int& mx) {
     if(left == right) {
         mn = mx = arr[right];
         return;
@@ -80,11 +80,11 @@ void minMax(vector<int>& arr, int left, int right, int& mn, int& mx) {
     comparisons += 2;
 
     mn = (min1 < min2) ? min1 : min2;
-    mn = (max1 > max2) ? max1 : max2;
+    mx = (max1 > max2) ? max1 : max2;
 }
 
 //brute force
-void bruteMinMax(vector<int>& arr, int& mn, int& mx) {
+void bruteMinMax(const vector<int>& arr, int& mn, int& mx) {
     mn = arr[0];
     mx = arr[0];
 
@@ -97,9 +97,44 @@ void bruteMinMax(vector<int>& arr, int& mn, int& mx) {
 }
 
 
-
-
 int main() {
+    int n = readSize();
+
+    if (n == 0) {
+        return 0;
+    }
+
+    vector<int> arr = readValues(n);
+
+    int minD, maxD;
+    int minB, maxB;
+
+    comparisons = 0;
+    minMax(arr, 0, n - 1, minD, maxD);
+    long long dcComparisons = comparisons;
+
+    comparisons = 0;
+    bruteMinMax(arr, minB, maxB);
+    long long bruteComparisons = comparisons;
+
+    cout << "\n--- Results ---\n";
+
+    cout << "Divide and Conquer:\n";
+    cout << "Minimum: " << minD << endl;
+    cout << "Maximum: " << maxD << endl;
+    cout << "Comparisons: " << dcComparisons << endl;
+
+    cout << "\nBrute Force:\n";
+    cout << "Minimum: " << minB << endl;
+    cout << "Maximum: " << maxB << endl;
+    cout << "Comparisons: " << bruteComparisons << endl;
+
+    cout << "\nVerification: ";
+    if (minD == minB && maxD == maxB) {
+        cout << "Both algorithms produced the same results\n";
+    } else {
+        cout << "Results do not match\n";
+    }
 
     return 0;
 }
